@@ -1,9 +1,11 @@
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { StyleSheet, Text, View } from 'react-native';
 
-import { Boton, Campo, Teclado } from '@/components/ui';
+import {
+  BotonMarca, CampoMarca, EnlaceMarca, ICONO_CLAVE, ICONO_CORREO, PantallaMarca, TituloMarca,
+} from '@/components/marca';
+import { Teclado } from '@/components/ui';
 import { C } from '@/constants/colores';
 import { ApiError, mensajeError } from '@/lib/api';
 import { SERVIDOR_FIJO, useSesion } from '@/lib/sesion';
@@ -70,66 +72,54 @@ export default function Login() {
   };
 
   return (
-    <SafeAreaView style={e.pantalla}>
-      <View style={e.tarjeta}>
-        <Text style={e.marca}>Izkal</Text>
-        <Text style={e.titulo}>Iniciar sesión</Text>
-        {conPin ? (
-          <>
-            <Text style={e.sub}>Escribe tu PIN</Text>
-            <View style={e.puntos}>
-              {Array.from({ length: Math.max(4, pin.length) }).map((_, i) => (
-                <View key={i} style={[e.punto, i < pin.length && e.puntoLleno]} />
-              ))}
-            </View>
-            <Teclado onTecla={tecla} />
-            {espera > 0
-              ? <Text style={e.error}>Demasiados intentos. Espera {espera} {espera === 1 ? 'segundo' : 'segundos'}.</Text>
-              : error ? <Text style={e.error}>{error}</Text> : null}
-            <Boton titulo={espera > 0 ? `Espera ${espera} s` : 'Entrar'} onPress={enviarPin} cargando={cargando}
-              deshabilitado={!pin || espera > 0} />
-            <Pressable onPress={cambiarModo} hitSlop={8}>
-              <Text style={e.enlace}>Entrar con correo y contraseña</Text>
-            </Pressable>
-          </>
-        ) : (
+    <PantallaMarca>
+      {conPin ? (
         <>
-        <Campo etiqueta="Correo" value={email} onChangeText={setEmail} autoCapitalize="none" autoCorrect={false}
-          keyboardType="email-address" textContentType="username" />
-        <Campo etiqueta="Contraseña" value={password} onChangeText={setPassword} secureTextEntry
-          textContentType="password" onSubmitEditing={enviar} />
-        {error ? <Text style={e.error}>{error}</Text> : null}
-        <Boton titulo="Entrar" onPress={enviar} cargando={cargando} />
-        {tabletRegistrada ? (
-          <Pressable onPress={cambiarModo} hitSlop={8}>
-            <Text style={e.enlace}>Entrar con PIN</Text>
-          </Pressable>
-        ) : (
-          <Text style={e.nota}>Después de entrar aquí la primera vez, en esta tablet se podrá entrar con PIN.</Text>
-        )}
+          <TituloMarca titulo="Iniciar sesión" subtitulo="Escribe tu PIN" />
+          <View style={e.puntos}>
+            {Array.from({ length: Math.max(4, pin.length) }).map((_, i) => (
+              <View key={i} style={[e.punto, i < pin.length && e.puntoLleno]} />
+            ))}
+          </View>
+          <Teclado onTecla={tecla} />
+          {espera > 0
+            ? <Text style={e.error}>Demasiados intentos. Espera {espera} {espera === 1 ? 'segundo' : 'segundos'}.</Text>
+            : error ? <Text style={e.error}>{error}</Text> : null}
+          <BotonMarca titulo={espera > 0 ? `Espera ${espera} s` : 'Entrar'} onPress={enviarPin} cargando={cargando}
+            deshabilitado={!pin || espera > 0} />
+          <EnlaceMarca texto="Entrar con correo y contraseña" onPress={cambiarModo} />
         </>
-        )}
-        {/* Con servidor fijo de la compilación no se ofrece cambiarlo */}
-        {SERVIDOR_FIJO ? null : (
-          <Pressable onPress={() => router.push('/servidor')} hitSlop={8}>
-            <Text style={e.enlace}>Servidor: {servidor.replace(/^https?:\/\//, '').replace(/\/api$/, '')} · cambiar</Text>
-          </Pressable>
-        )}
-      </View>
-    </SafeAreaView>
+      ) : (
+        <>
+          <TituloMarca titulo="Iniciar sesión" subtitulo="Ingresa tu correo y contraseña" />
+          <CampoMarca etiqueta="Correo electrónico" icono={ICONO_CORREO} placeholder="Correo electrónico"
+            value={email} onChangeText={setEmail} autoCapitalize="none" autoCorrect={false}
+            keyboardType="email-address" textContentType="username" />
+          <CampoMarca etiqueta="Contraseña" icono={ICONO_CLAVE} placeholder="Contraseña" secreto
+            value={password} onChangeText={setPassword} autoCapitalize="none"
+            textContentType="password" onSubmitEditing={enviar} />
+          {error ? <Text style={e.error}>{error}</Text> : null}
+          <BotonMarca titulo="Iniciar sesión" onPress={enviar} cargando={cargando} />
+          {tabletRegistrada ? (
+            <EnlaceMarca texto="Entrar con PIN" onPress={cambiarModo} />
+          ) : (
+            <Text style={e.nota}>Después de entrar aquí la primera vez, en esta tablet se podrá entrar con PIN.</Text>
+          )}
+        </>
+      )}
+      {/* Con servidor fijo de la compilación no se ofrece cambiarlo */}
+      {SERVIDOR_FIJO ? null : (
+        <EnlaceMarca tenue texto={`Servidor: ${servidor.replace(/^https?:\/\//, '').replace(/\/api$/, '')} · cambiar`}
+          onPress={() => router.push('/servidor')} />
+      )}
+    </PantallaMarca>
   );
 }
 
 const e = StyleSheet.create({
-  pantalla: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 16, backgroundColor: C.marca },
-  tarjeta: { width: '100%', maxWidth: 420, backgroundColor: '#fff', borderRadius: 20, padding: 24, gap: 14 },
-  marca: { fontSize: 15, fontWeight: '700', color: C.marca, textAlign: 'center' },
-  titulo: { fontSize: 24, fontWeight: '700', color: C.texto, textAlign: 'center' },
   error: { color: C.peligro, fontSize: 14, textAlign: 'center' },
-  enlace: { color: C.primario, fontSize: 13, textAlign: 'center' },
-  sub: { fontSize: 15, color: C.suave, textAlign: 'center' },
   nota: { fontSize: 12, color: C.suave, textAlign: 'center' },
   puntos: { flexDirection: 'row', justifyContent: 'center', gap: 14, paddingVertical: 4 },
-  punto: { width: 18, height: 18, borderRadius: 9, borderWidth: 2, borderColor: C.borde },
-  puntoLleno: { backgroundColor: C.texto, borderColor: C.texto },
+  punto: { width: 18, height: 18, borderRadius: 9, borderWidth: 2, borderColor: '#D9B5A8' },
+  puntoLleno: { backgroundColor: '#B5402A', borderColor: '#B5402A' },
 });

@@ -1,9 +1,8 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { StyleSheet, Text } from 'react-native';
 
-import { Boton, Campo } from '@/components/ui';
+import { BotonMarca, CampoMarca, PantallaMarca, TituloMarca } from '@/components/marca';
 import { C } from '@/constants/colores';
 import { normalizarServidor } from '@/lib/api';
 import { useSesion } from '@/lib/sesion';
@@ -33,23 +32,17 @@ export default function Servidor() {
   };
 
   return (
-    <SafeAreaView style={e.pantalla}>
-      <View style={e.tarjeta}>
-        <Text style={e.titulo}>Servidor del punto de venta</Text>
-        <Text style={e.texto}>La dirección de la computadora donde corre el sistema, por ejemplo 192.168.1.4:8080</Text>
-        <Campo etiqueta="Dirección" value={valor} onChangeText={setValor} autoCapitalize="none" autoCorrect={false}
-          keyboardType="url" placeholder="192.168.1.4:8080" onSubmitEditing={guardar} />
-        {error ? <Text style={e.error}>{error}</Text> : null}
-        <Boton titulo="Guardar y conectar" onPress={guardar} cargando={probando} />
-      </View>
-    </SafeAreaView>
+    <PantallaMarca>
+      <TituloMarca titulo="Servidor del punto de venta"
+        subtitulo="La dirección de la computadora donde corre el sistema, por ejemplo 192.168.1.4:8080" />
+      <CampoMarca etiqueta="Dirección" value={valor} onChangeText={setValor} autoCapitalize="none" autoCorrect={false}
+        keyboardType="url" placeholder="192.168.1.4:8080" onSubmitEditing={guardar} />
+      {error ? <Text style={e.error}>{error}</Text> : null}
+      <BotonMarca titulo="Guardar y conectar" onPress={guardar} cargando={probando} />
+    </PantallaMarca>
   );
 }
 
 const e = StyleSheet.create({
-  pantalla: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 16, backgroundColor: C.marca },
-  tarjeta: { width: '100%', maxWidth: 460, backgroundColor: '#fff', borderRadius: 20, padding: 24, gap: 14 },
-  titulo: { fontSize: 22, fontWeight: '700', color: C.texto },
-  texto: { fontSize: 15, color: C.suave },
-  error: { color: C.peligro, fontSize: 14 },
+  error: { color: C.peligro, fontSize: 14, textAlign: 'center' },
 });

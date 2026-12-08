@@ -24,7 +24,8 @@
 # Antes de una versión nueva de producción, sube "versionCode" en app.json (3 → 4…) para que la
 # tablet la acepte encima de la anterior.
 #
-# Por qué compila en C:\pa (pruebas en C:\pp): Windows limita las rutas a 260 caracteres y las
+# Por qué compila en C:\iz (pruebas en C:\izp): Windows limita las rutas a 260 caracteres y las
+# (C:\pa y C:\pp son de la app de la panadería: cada app usa sus propias carpetas)
 # librerías nativas (reanimated, gesture-handler) generan rutas más largas dentro de la carpeta del
 # proyecto. El proyecto se copia ahí (solo lo que cambió) y el resultado se deja en apk/. Cada
 # variante tiene su copia para que el cambio de paquete no mezcle compilaciones.
@@ -34,12 +35,12 @@ VARIANTE="${1:-produccion}"
 SERVIDOR_PRUEBAS="${2:-}"
 case "$VARIANTE" in
   produccion)
-    COPIA="/c/pa"; COPIA_WIN="C:\\pa"; STAGING="C:/c"; NOMBRE="Meseros" ;;
+    COPIA="/c/iz"; COPIA_WIN="C:\\iz"; STAGING="C:/izc"; NOMBRE="Meseros" ;;
   play)
-    COPIA="/c/pa"; COPIA_WIN="C:\\pa"; STAGING="C:/c"; NOMBRE="Control"
+    COPIA="/c/iz"; COPIA_WIN="C:\\iz"; STAGING="C:/izc"; NOMBRE="Control"
     export APP_CANAL=production ;;
   pruebas)
-    COPIA="/c/pp"; COPIA_WIN="C:\\pp"; STAGING="C:/cp"; NOMBRE="Pruebas"
+    COPIA="/c/izp"; COPIA_WIN="C:\\izp"; STAGING="C:/izcp"; NOMBRE="Pruebas"
     export APP_VARIANTE=pruebas ;;
   *)
     echo "Variante desconocida: $VARIANTE (usa: produccion | play | pruebas [servidor])"; exit 1 ;;

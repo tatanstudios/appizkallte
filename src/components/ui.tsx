@@ -68,7 +68,7 @@ export function CampoSecreto({ etiqueta, ...props }: Omit<TextInputProps, 'secur
 }
 
 // Ojo dibujado (sin librería de íconos): tachado mientras se ve lo escrito, para ocultarlo
-function Ojo({ tachado }: { tachado: boolean }) {
+export function Ojo({ tachado }: { tachado: boolean }) {
   return (
     <View style={s.ojoContorno}>
       <View style={s.ojoPupila} />
