@@ -63,7 +63,9 @@ export function CampoMarca({ etiqueta, icono, secreto, ...props }: TextInputProp
           secureTextEntry={secreto ? !ver : props.secureTextEntry}
           onFocus={(ev) => { setFoco(true); props.onFocus?.(ev); }}
           onBlur={(ev) => { setFoco(false); props.onBlur?.(ev); }}
-          style={[e.campo, icono ? { paddingLeft: 48 } : null, secreto && { paddingRight: 56 }, foco && e.campoFoco, props.style]}
+          // Padding siempre con lados explícitos: en Android, mezclar paddingHorizontal con un
+          // paddingLeft que lo sobrescribe hacía que al enfocar el texto se fuera encima del ícono
+          style={[e.campo, { paddingLeft: icono ? 48 : 16, paddingRight: secreto ? 56 : 16 }, foco && e.campoFoco, props.style]}
         />
         {secreto ? (
           <Pressable onPress={() => setVer((v) => !v)} hitSlop={6} style={e.ojo} accessibilityRole="button"
@@ -114,7 +116,7 @@ const e = StyleSheet.create({
   subtitulo: { fontSize: 15, color: C.suave, textAlign: 'center' },
   etiqueta: { fontSize: 14, fontWeight: '700', color: '#1F2937' },
   campo: {
-    minHeight: 52, borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 14, paddingHorizontal: 16, fontSize: 16,
+    minHeight: 52, borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 14, fontSize: 16,
     color: C.texto, backgroundColor: '#fff',
   },
   campoFoco: { borderColor: TERRACOTA, boxShadow: '0 0 0 4px rgba(181, 64, 42, 0.15)' },
