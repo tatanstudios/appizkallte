@@ -98,6 +98,9 @@ export default function Login() {
           <CampoMarca etiqueta="Contraseña" icono={ICONO_CLAVE} placeholder="Contraseña" secreto
             value={password} onChangeText={setPassword} autoCapitalize="none"
             textContentType="password" onSubmitEditing={enviar} />
+          <View style={e.olvido}>
+            <EnlaceMarca texto="¿Olvidaste tu contraseña?" onPress={() => router.push('/recuperar')} />
+          </View>
           {error ? <Text style={e.error}>{error}</Text> : null}
           <BotonMarca titulo="Iniciar sesión" onPress={enviar} cargando={cargando} />
           {tabletRegistrada ? (
@@ -119,6 +122,7 @@ export default function Login() {
 const e = StyleSheet.create({
   error: { color: C.peligro, fontSize: 14, textAlign: 'center' },
   nota: { fontSize: 12, color: C.suave, textAlign: 'center' },
+  olvido: { alignItems: 'flex-end', marginTop: -6 },
   puntos: { flexDirection: 'row', justifyContent: 'center', gap: 14, paddingVertical: 4 },
   punto: { width: 18, height: 18, borderRadius: 9, borderWidth: 2, borderColor: '#D9B5A8' },
   puntoLleno: { backgroundColor: '#B5402A', borderColor: '#B5402A' },

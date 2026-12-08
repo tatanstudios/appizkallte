@@ -47,7 +47,10 @@ export function TituloMarca({ titulo, subtitulo }: { titulo: string; subtitulo?:
 }
 
 /** Campo con ícono a la izquierda; con `secreto` lleva el ojito para ver lo escrito. */
-export function CampoMarca({ etiqueta, icono, secreto, ...props }: TextInputProps & {
+// El recuadro (borde, fondo, foco) es una fila: ícono | texto | ojito. El ícono y el ojito
+// ocupan su propio espacio, así el texto nunca puede quedar debajo de ellos (en Android, un
+// ícono encimado con padding se desalineaba al enfocar el campo).
+export function CampoMarca({ etiqueta, icono, secreto, style, ...props }: TextInputProps & {
   etiqueta: string; icono?: ImageSourcePropType; secreto?: boolean;
 }) {
   const [ver, setVer] = useState(false);
@@ -55,7 +58,7 @@ export function CampoMarca({ etiqueta, icono, secreto, ...props }: TextInputProp
   return (
     <View style={{ gap: 6 }}>
       <Text style={e.etiqueta}>{etiqueta} <Text style={{ color: TERRACOTA }}>*</Text></Text>
-      <View>
+      <View style={[e.campo, foco && e.campoFoco]}>
         {icono ? <Image source={icono} style={e.icono} /> : null}
         <TextInput
           placeholderTextColor={C.tenue}
@@ -63,12 +66,10 @@ export function CampoMarca({ etiqueta, icono, secreto, ...props }: TextInputProp
           secureTextEntry={secreto ? !ver : props.secureTextEntry}
           onFocus={(ev) => { setFoco(true); props.onFocus?.(ev); }}
           onBlur={(ev) => { setFoco(false); props.onBlur?.(ev); }}
-          // Padding siempre con lados explícitos: en Android, mezclar paddingHorizontal con un
-          // paddingLeft que lo sobrescribe hacía que al enfocar el texto se fuera encima del ícono
-          style={[e.campo, { paddingLeft: icono ? 48 : 16, paddingRight: secreto ? 56 : 16 }, foco && e.campoFoco, props.style]}
+          style={[e.entrada, style]}
         />
         {secreto ? (
-          <Pressable onPress={() => setVer((v) => !v)} hitSlop={6} style={e.ojo} accessibilityRole="button"
+          <Pressable onPress={() => setVer((v) => !v)} hitSlop={8} style={e.ojo} accessibilityRole="button"
             accessibilityLabel={ver ? 'Ocultar contraseña' : 'Mostrar contraseña'}>
             <Ojo tachado={ver} />
           </Pressable>
@@ -116,12 +117,17 @@ const e = StyleSheet.create({
   subtitulo: { fontSize: 15, color: C.suave, textAlign: 'center' },
   etiqueta: { fontSize: 14, fontWeight: '700', color: '#1F2937' },
   campo: {
-    minHeight: 52, borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 14, fontSize: 16,
-    color: C.texto, backgroundColor: '#fff',
+    flexDirection: 'row', alignItems: 'center', minHeight: 52, borderWidth: 1, borderColor: '#E5E7EB',
+    borderRadius: 14, backgroundColor: '#fff', paddingLeft: 16,
   },
   campoFoco: { borderColor: TERRACOTA, boxShadow: '0 0 0 4px rgba(181, 64, 42, 0.15)' },
-  icono: { position: 'absolute', left: 16, top: 15, width: 22, height: 22, zIndex: 1 },
-  ojo: { position: 'absolute', right: 0, top: 0, bottom: 0, width: 52, alignItems: 'center', justifyContent: 'center' },
+  // padding 0 y sin borde: el recuadro lo pone la fila; así Android no le suma su relleno propio
+  entrada: {
+    flex: 1, minHeight: 50, paddingVertical: 0, paddingLeft: 0, paddingRight: 16, borderWidth: 0,
+    fontSize: 16, color: C.texto, backgroundColor: 'transparent', outlineWidth: 0,
+  },
+  icono: { width: 22, height: 22, marginRight: 12 },
+  ojo: { width: 52, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center' },
   boton: {
     minHeight: 52, borderRadius: 14, backgroundColor: TERRACOTA, alignItems: 'center', justifyContent: 'center',
     marginTop: 4, boxShadow: '0 10px 24px -8px rgba(158, 53, 32, 0.7)',
