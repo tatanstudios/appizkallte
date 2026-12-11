@@ -88,6 +88,7 @@ export default function Login() {
           <BotonMarca titulo={espera > 0 ? `Espera ${espera} s` : 'Entrar'} onPress={enviarPin} cargando={cargando}
             deshabilitado={!pin || espera > 0} />
           <EnlaceMarca texto="Entrar con correo y contraseña" onPress={cambiarModo} />
+          <Text style={e.nota}>¿Olvidaste tu PIN? Pide al administrador que lo restablezca, o entra con correo y contraseña.</Text>
         </>
       ) : (
         <>
