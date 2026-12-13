@@ -289,7 +289,7 @@ export default function TerminalMesa() {
 
   const quitarPendiente = (i: ItemOrden) => hacer(() => srv.quitarItem(i.id));
 
-  // El aviso CANCELADO sale en la impresora del área; si no se imprimió, hay que avisar en persona
+  // Cancelar ya no imprime ticket (impresion llega en null); se deja por si vuelve
   const avisoCocina = (impresion: { errores: string[] } | null) => {
     if (impresion?.errores.length) avisar('No se imprimió el aviso a cocina', `${impresion.errores.join('\n')}\nAvisa en persona.`);
   };
@@ -706,14 +706,14 @@ export default function TerminalMesa() {
           </View>
         )}
         <Campo etiqueta="Motivo" value={motivo} onChangeText={setMotivo} placeholder="El cliente cambió de opinión..." maxLength={200} />
-        <Text style={e.suave}>Sale un aviso CANCELADO en su área. Pide el código de seguridad del administrador.</Text>
+        <Text style={e.suave}>Pide el código de seguridad del administrador.</Text>
       </Ventana>
 
       <Ventana visible={!!anulando} titulo={`Anular comanda #${anulando?.numero ?? ''}`} subtitulo={`${anulando?.area ?? 'General'} · se cancela lo que no se ha cobrado`}
         onCerrar={() => setAnulando(null)} ancho={460}
         pie={<Boton estilo={{ flex: 1 }} titulo="Anular comanda" variante="peligro" onPress={anularComanda} cargando={ocupado} deshabilitado={motivo.trim().length < 3} />}>
         <Campo etiqueta="Motivo" value={motivo} onChangeText={setMotivo} placeholder="Se envió a la mesa equivocada..." maxLength={200} />
-        <Text style={e.suave}>Sale un aviso CANCELADO en su área. Pide el código de seguridad del administrador.</Text>
+        <Text style={e.suave}>Pide el código de seguridad del administrador.</Text>
       </Ventana>
 
       <IngredientesModal visible={!!ajustando} titulo={ajustando?.nombre ?? ''} receta={ajustando ? recetaDe(ajustando.producto_id) : []}
@@ -801,11 +801,6 @@ export default function TerminalMesa() {
               }} />
               {c.estado !== 'cancelada' && (
                 <Boton chico estilo={{ flex: 1 }} titulo="Anular" variante="peligro" onPress={() => { setMotivo(''); setVerComandas(false); setAnulando(c); }} />
-              )}
-              {c.estado !== 'entregada' && c.estado !== 'cancelada' && (
-                <Boton chico estilo={{ flex: 1 }} titulo="Entregada" variante="exito" onPress={async () => {
-                  try { await srv.entregarComanda(c.id); await cargar(); } catch (err) { avisar('No se pudo marcar', mensajeError(err)); }
-                }} />
               )}
             </View>
           </View>
