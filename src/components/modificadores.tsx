@@ -41,7 +41,11 @@ function Contenido({ producto, grupos: todos, onCerrar, onAgregar, inicial, onIn
       .filter((o) => o.obligatorio && !ids.includes(o.id)).map((o) => o.id);
     return [...ids, ...faltan];
   });
-  const [cantidad, setCantidad] = useState(inicial?.cantidad ?? 1);
+  const [cantidadElegida, setCantidad] = useState(inicial?.cantidad ?? 1);
+  // Con bloque «por pieza» (Sodas) las piezas se cuentan con + y − de cada opción: «Cantidad» multiplicaría
+  // todo y confunde, así que no sale. Al editar una línea ya separada sí sale (es cuántas de ese sabor)
+  const porPieza = !inicial && grupos.some((g) => g.por_pieza && producto.grupos.includes(g.id));
+  const cantidad = porPieza ? 1 : cantidadElegida;
   const [notas, setNotas] = useState(inicial?.notas ?? '');
 
   // En el orden en que se acomodaron en el producto (Tipo de leche antes que Leche extra)
@@ -156,12 +160,14 @@ function Contenido({ producto, grupos: todos, onCerrar, onAgregar, inicial, onIn
         );
       })}
 
-      <View style={e.cantidad}>
-        <Text style={e.grupo}>Cantidad</Text>
-        <Pressable style={e.pasoGrande} onPress={() => setCantidad((c) => Math.max(1, c - 1))}><Text style={e.pasoGrandeTexto}>−</Text></Pressable>
-        <Text style={e.numeroGrande}>{cantidad}</Text>
-        <Pressable style={e.pasoGrande} onPress={() => setCantidad((c) => c + 1)}><Text style={e.pasoGrandeTexto}>+</Text></Pressable>
-      </View>
+      {!porPieza && (
+        <View style={e.cantidad}>
+          <Text style={e.grupo}>Cantidad</Text>
+          <Pressable style={e.pasoGrande} onPress={() => setCantidad((c) => Math.max(1, c - 1))}><Text style={e.pasoGrandeTexto}>−</Text></Pressable>
+          <Text style={e.numeroGrande}>{cantidad}</Text>
+          <Pressable style={e.pasoGrande} onPress={() => setCantidad((c) => c + 1)}><Text style={e.pasoGrandeTexto}>+</Text></Pressable>
+        </View>
+      )}
 
       <Campo etiqueta="Nota para cocina" value={notas} onChangeText={setNotas} placeholder="Sin cebolla, bien tostado..." maxLength={200} />
       {onIngredientes && <Boton titulo="Cambiar ingredientes" variante="contorno" onPress={onIngredientes} />}
