@@ -303,7 +303,7 @@ export default function VentaRapida() {
   const categoriaDe = (p: op.ProductoPos) => catalogo?.categorias.find((c) => p.categorias.includes(c.id))?.nombre ?? null;
 
   const borrarLinea = async (l: Linea) => {
-    if (!(await confirmar('¿Borrar del ticket?', `${cantidad(l.cantidad)} × ${l.producto.nombre}`, 'Borrar'))) return;
+    if (!(await confirmar('¿Borrar del ticket?', `${cantidad(l.cantidad)} × ${l.producto.nombre}${detalleDe(l) ? ` · ${detalleDe(l)}` : ''}`, 'Borrar'))) return;
     setLineas((ls) => ls.filter((x) => x.clave !== l.clave));
   };
 

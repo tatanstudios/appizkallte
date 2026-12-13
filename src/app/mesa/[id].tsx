@@ -564,7 +564,7 @@ export default function TerminalMesa() {
     const producto = productoDe(i.producto_id);
     const categoria = catalogo?.categorias.find((c) => producto?.categorias.includes(c.id))?.nombre ?? null;
     const borrar = pendiente
-      ? async () => { if (await confirmar('¿Borrar del ticket?', `${cantidad(i.cantidad)} × ${i.nombre}`, 'Borrar')) quitarPendiente(i); }
+      ? async () => { if (await confirmar('¿Borrar del ticket?', `${cantidad(i.cantidad)} × ${i.nombre}${i.modificadores.length ? ` · ${i.modificadores.map(textoModificador).join(', ')}` : ''}`, 'Borrar')) quitarPendiente(i); }
       : !i.pagado && i.estado !== 'cancelado' ? () => pedirCancelar(i) : undefined;
     return (
       <LineaTicket key={i.id} categoria={categoria} nombre={i.nombre} total={i.subtotal} cantidad={i.cantidad}
