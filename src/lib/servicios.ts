@@ -119,8 +119,9 @@ export const moverCuentaAMesa = (ticket: number, terminalId: number) =>
 
 export const entregarComanda = (id: number) => api.post<{ comanda: Comanda }>(`/mesas/comandas/${id}/entregar`);
 
-export const reimprimirComanda = (id: number) =>
-  api.post<{ impreso: boolean; message: string }>(`/mesas/comandas/${id}/imprimir`);
+// ticketId: reimprime solo lo de esa cuenta («Ticket 1»), aunque la comanda haya llevado varias
+export const reimprimirComanda = (id: number, ticketId?: number) =>
+  api.post<{ impreso: boolean; message: string }>(`/mesas/comandas/${id}/imprimir`, ticketId ? { ticket_id: ticketId } : {});
 
 // Comandas que el mesero envió en el turno abierto de su caja (turno null: no hay turno abierto)
 // orden_*: la vez que se ocupó la mesa (una orden por ocupación)
