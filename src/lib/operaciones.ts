@@ -599,9 +599,12 @@ export interface Negocio {
   nit: string | null; nrc: string | null; actividad_economica: string | null; tipo_establecimiento: string | null;
   moneda: string; simbolo_moneda: string; permitir_stock_negativo: boolean; descuento_max_sin_autorizacion: number | string;
   cierre_ciego: boolean; aviso_cambio?: boolean; ticket_por_comprar?: boolean; mensaje_ticket: string | null;
+  orden_menu?: string[] | null; // orden de los botones del menú de inicio (null = de fábrica)
 }
 export const getNegocio = async () => (await api.get<{ data: Negocio }>('/configuracion/negocio')).data;
 export const guardarNegocio = (datos: Negocio) => api.post<{ message: string }>('/configuracion/negocio', datos);
+export const guardarOrdenMenu = (orden: string[]) =>
+  api.put<{ message: string; orden_menu: string[] | null }>('/configuracion/orden-menu', { orden });
 
 export interface CajaConfig { id: number; nombre: string; impresora_id: number | null; activo: boolean; turno_abierto: { usuario: string | null } | null }
 export const getCajasConfig = () => api.get<CajaConfig[]>('/caja/cajas');
