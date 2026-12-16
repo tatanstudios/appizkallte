@@ -2,7 +2,7 @@
   "expo": {
     "name": "Izkal",
     "slug": "appizkal",
-    "version": "1.0.17",
+    "version": "1.0.18",
     "orientation": "default",
     "icon": "./assets/images/icon.png",
     "scheme": "appizkal",
@@ -17,7 +17,7 @@
       },
       "predictiveBackGestureEnabled": false,
       "package": "com.tatanstudios.izkal",
-      "versionCode": 17
+      "versionCode": 18
     },
     "web": {
       "output": "server",
