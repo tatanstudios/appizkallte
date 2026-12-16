@@ -45,6 +45,8 @@ export const registrarVenta = (datos: {
 export interface PedidoMostrador {
   orden_id: number; ticket_id: number; nombre: string; total: number; por_cobrar: number; piezas: number;
   creado_at: string | null; usuario: string | null; items: ItemOrden[];
+  // Se ven los de todas las cajas: de cuál es y si es de la caja de esta tablet
+  caja?: string; propio?: boolean;
 }
 type ItemPedido = { producto_id: number; cantidad: number; modificadores?: number[]; ajustes?: AjusteNuevo[]; notas?: string };
 type ImpresionPedido = { impresas: number; errores: string[]; sin_impresora: boolean };
