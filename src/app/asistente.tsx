@@ -62,7 +62,7 @@ function SinRespuesta() {
   };
 
   return (
-    <ScrollView contentContainerStyle={e.contenido}>
+    <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={e.contenido}>
       <Text style={e.ayuda}>Preguntas que el asistente no pudo responder porque todavía no tiene esa consulta. Sirven para decidir qué agregarle.</Text>
       {error ? <Text style={e.error}>{error}</Text> : null}
       {!preguntas && !error ? <Cargando /> : null}

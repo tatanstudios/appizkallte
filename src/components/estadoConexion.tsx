@@ -65,7 +65,7 @@ export function EstadoConexion() {
               deshabilitado={!pendientes} onPress={sincronizar} />
           </>
         }>
-        <ScrollView style={{ maxHeight: 380 }} contentContainerStyle={{ gap: 8 }}>
+        <ScrollView keyboardShouldPersistTaps="handled" style={{ maxHeight: 380 }} contentContainerStyle={{ gap: 8 }}>
           {pendientes === 0 && <Text style={e.suave}>No hay ventas pendientes en esta tablet ✓</Text>}
           {cola.map((v) => (
             <View key={v.uuid} style={[e.venta, v.estado === 'error' && { borderColor: '#FCA5A5' }]}>

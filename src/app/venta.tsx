@@ -519,7 +519,7 @@ export default function VentaRapida() {
         </Pressable>
         {lineas.length > 0 && <Pressable onPress={vaciar} hitSlop={8}><Text style={{ color: C.peligro, fontWeight: '600' }}>Vaciar</Text></Pressable>}
       </View>
-      <FlatList
+      <FlatList keyboardShouldPersistTaps="handled"
         data={contraida ? [] : lineas}
         keyExtractor={(l) => l.clave}
         style={{ flex: 1 }}

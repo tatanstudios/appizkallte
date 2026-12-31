@@ -36,7 +36,7 @@ const PASOS: { titulo: string; puntos: string[] }[] = [
 
 export function AyudaPedidos() {
   return (
-    <ScrollView style={e.contenedor} contentContainerStyle={e.caja}>
+    <ScrollView keyboardShouldPersistTaps="handled" style={e.contenedor} contentContainerStyle={e.caja}>
       <Text style={e.texto}>
         Un pedido especial es un <Text style={{ fontWeight: '700' }}>encargo para otro día</Text>: un pastel de cumpleaños, 200 panes para una reunión. Guarda quién lo pidió, cuándo se entrega y cuánto dejó de anticipo.
       </Text>

@@ -62,7 +62,7 @@ export function FiltroFechas({ valor, onCambio }: { valor: Rango; onCambio: (r: 
 
   return (
     <>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0 }} contentContainerStyle={e.fila}>
+      <ScrollView keyboardShouldPersistTaps="handled" horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0 }} contentContainerStyle={e.fila}>
         {atajos.map((a) => (
           <Pressable key={a.clave} onPress={() => onCambio(rangoDe(a.clave))} style={[e.chip, valor.clave === a.clave && e.chipActivo]}>
             <Text style={[e.chipTexto, valor.clave === a.clave && { color: '#fff' }]}>{a.texto}</Text>

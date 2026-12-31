@@ -38,7 +38,7 @@ export function TicketCierre() {
   };
 
   return (
-    <ScrollView contentContainerStyle={e.contenido}>
+    <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={e.contenido}>
       <Text style={e.suave}>
         Qué se imprime en el ticket al cerrar el turno (y en el Corte X). Lo apagado no sale en el papel,
         pero se sigue viendo en la pantalla de Caja y turno.

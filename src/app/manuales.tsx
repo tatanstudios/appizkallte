@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
+import { Keyboard, Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Encabezado } from '@/components/encabezado';
@@ -51,7 +51,7 @@ export default function Manuales() {
     return (
       <SafeAreaView style={e.pantalla} edges={['top', 'left', 'right', 'bottom']}>
         <Encabezado titulo={manual.titulo} subtitulo={mo.titulo} derecha={<Boton titulo="Todos los manuales" chico variante="contorno" onPress={() => abrir(null)} />} />
-        <ScrollView key={manual.id} contentContainerStyle={e.contenido}>
+        <ScrollView keyboardShouldPersistTaps="handled" key={manual.id} contentContainerStyle={e.contenido}>
           <Detalle manual={manual} modulo={mo.id} disponible={puedeUsar(manual)}
             relacionados={(manual.relacionados ?? []).map((r) => todos.find((t) => t.id === r)).filter((x): x is Manual & { modulo: string } => !!x)}
             onAbrir={abrir} />
@@ -108,7 +108,7 @@ export default function Manuales() {
                 </View>
                 <View style={e.rejilla}>
                   {mo.manuales.map((m) => (
-                    <Pressable key={m.id} onPress={() => abrir(m.id)}
+                    <Pressable key={m.id} onPress={() => { Keyboard.dismiss(); abrir(m.id); }}
                       style={({ pressed }) => [e.tarjeta, { width: ancho, opacity: pressed ? 0.85 : 1 }]}>
                       <View style={[e.franja, { backgroundColor: color(mo.id) }]}>
                         <Text style={e.tarjetaTitulo}>{m.titulo}</Text>

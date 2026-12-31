@@ -50,7 +50,7 @@ export default function Compras() {
       </View>
       {error ? <Text style={e.error}>{error}</Text> : null}
       {porProducto ? (
-        <FlatList
+        <FlatList keyboardShouldPersistTaps="handled"
           data={datos?.por_producto ?? []}
           keyExtractor={(p) => String(p.producto_id)}
           contentContainerStyle={e.lista}
@@ -71,7 +71,7 @@ export default function Compras() {
           )}
         />
       ) : (
-      <FlatList
+      <FlatList keyboardShouldPersistTaps="handled"
         data={items}
         ListFooterComponent={<VerMas hayMas={hayMas} cargando={cargandoMas} onPress={verMas} />}
         keyExtractor={(c) => String(c.id)}

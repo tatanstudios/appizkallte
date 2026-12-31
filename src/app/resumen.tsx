@@ -36,7 +36,7 @@ export default function Resumen() {
   return (
     <SafeAreaView style={e.pantalla} edges={['top', 'left', 'right', 'bottom']}>
       <Encabezado titulo="Resumen del día" subtitulo={fecha(panel.fecha)} />
-      <ScrollView contentContainerStyle={e.contenido}
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={e.contenido}
         refreshControl={<RefreshControl refreshing={refrescando} onRefresh={async () => { setRefrescando(true); await cargar(); setRefrescando(false); }} />}>
         <View style={e.tarjetas}>
           <View style={[e.tarjeta, { width: ancho }]}>

@@ -1,6 +1,6 @@
 // Productos: lista con buscador y el formulario completo (clase, precio, inventario, cómo se ve en el POS)
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { FlatList, Keyboard, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { AyudaClases } from '@/components/catalogo/ayudaClases';
 import { BloquesProducto } from '@/components/catalogo/bloquesProducto';
@@ -56,13 +56,13 @@ export function ProductosCatalogo() {
         <Opciones opciones={[{ valor: '', texto: 'Todas las clases' }, ...Object.entries(op.CLASES).map(([v, t]) => ({ valor: v, texto: t }))]}
           valor={clase} onCambiar={setClase} />
       </View>
-      <FlatList
+      <FlatList keyboardShouldPersistTaps="handled"
         data={visibles}
         keyExtractor={(p) => String(p.id)}
         contentContainerStyle={e.lista}
         ListEmptyComponent={<Text style={e.vacio}>{lista ? 'Ningún producto coincide.' : 'Cargando...'}</Text>}
         renderItem={({ item: p }) => (
-          <Pressable onPress={() => gestiona && abrir(p.id)} style={({ pressed }) => [e.tarjeta, !p.activo && { opacity: 0.5 }, pressed && { opacity: 0.8 }]}>
+          <Pressable onPress={() => { Keyboard.dismiss(); if (gestiona) abrir(p.id); }} style={({ pressed }) => [e.tarjeta, !p.activo && { opacity: 0.5 }, pressed && { opacity: 0.8 }]}>
             <View style={{ flex: 1, gap: 4 }}>
               <Text style={e.titulo}>{p.nombre}</Text>
               <Text style={e.suave}>{[op.CLASES[p.clase] ?? p.clase, p.categorias.join(', '), p.unidad_abrev].filter(Boolean).join(' · ')}</Text>

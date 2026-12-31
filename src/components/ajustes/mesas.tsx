@@ -48,7 +48,7 @@ export function MesasCocina() {
   const impresora = (id: number | null) => areas?.impresoras.find((i) => i.id === id)?.nombre;
 
   return (
-    <ScrollView contentContainerStyle={e.contenido}>
+    <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={e.contenido}>
       <View style={e.bloque}>
         <View style={e.cabecera}>
           <View style={{ flex: 1 }}>

@@ -61,7 +61,7 @@ export default function VentaDetalle() {
   return (
     <SafeAreaView style={e.pantalla} edges={['top', 'left', 'right', 'bottom']}>
       <Encabezado titulo={`Venta ${venta.numero}`} subtitulo={`${fecha(venta.fecha)} · ${venta.usuario ?? ''} · ${venta.caja ?? ''}`} />
-      <ScrollView contentContainerStyle={e.contenido}>
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={e.contenido}>
         <View style={e.bloque}>
           <View style={e.linea}>
             <Etiqueta {...ESTADO_VENTA[venta.estado]} />

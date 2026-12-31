@@ -1,7 +1,7 @@
 // Recetas: de producción (pan) y las que se descuentan al vender (americano, desayuno), con su costo y margen
 import { router, type Href } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { FlatList, Keyboard, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Opciones, OpcionesBuscables, Seccion } from '@/components/formulario';
 import { Boton, Campo, Etiqueta, Ventana } from '@/components/ui';
@@ -71,13 +71,13 @@ export function RecetasCatalogo() {
           { valor: 'produccion', texto: `Producción (${cuenta('produccion')})` },
         ]} />
       </View>
-      <FlatList
+      <FlatList keyboardShouldPersistTaps="handled"
         data={visibles}
         keyExtractor={(r) => String(r.id)}
         contentContainerStyle={e.lista}
         ListEmptyComponent={<Text style={e.vacio}>{lista ? 'No hay recetas con ese filtro.' : 'Cargando...'}</Text>}
         renderItem={({ item: r }) => (
-          <Pressable onPress={() => abrir(r.id)} style={({ pressed }) => [e.tarjeta, pressed && { opacity: 0.85 }]}>
+          <Pressable onPress={() => { Keyboard.dismiss(); abrir(r.id); }} style={({ pressed }) => [e.tarjeta, pressed && { opacity: 0.85 }]}>
             <View style={{ flex: 1, gap: 4 }}>
               <Text style={e.titulo}>{r.producto ?? r.nombre}</Text>
               <View style={{ flexDirection: 'row', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>

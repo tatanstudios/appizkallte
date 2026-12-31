@@ -34,7 +34,7 @@ export default function Produccion() {
     <SafeAreaView style={e.pantalla} edges={['top', 'left', 'right', 'bottom']}>
       <Encabezado titulo="Producción" subtitulo={fechaCorta(hoy())} />
       <View style={e.pestanas}>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }}>
+        <ScrollView keyboardShouldPersistTaps="handled" horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }}>
           {verProd && <PestanaBoton activa={pestana === 'produccion'} texto="Producción" onPress={() => setPestana('produccion')} />}
           {verMermas && <PestanaBoton activa={pestana === 'mermas'} texto="Mermas y cierre" onPress={() => setPestana('mermas')} />}
           {verProd && <PestanaBoton activa={pestana === 'resumen'} texto="Resumen" onPress={() => setPestana('resumen')} />}
@@ -543,7 +543,7 @@ function Resumen() {
   }, [rango]));
 
   return (
-    <ScrollView contentContainerStyle={e.contenido}>
+    <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={e.contenido}>
       <FiltroFechas valor={rango} onCambio={setRango} />
       {!datos && <Cargando />}
       {datos && (

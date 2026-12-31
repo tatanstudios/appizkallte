@@ -261,7 +261,7 @@ export default function NuevaCompra() {
         {buscando === 'proveedor' && puede('proveedores.gestionar') && (
           <Boton titulo="+ Nuevo proveedor" variante="contorno" onPress={() => { setBuscando(null); setNuevoProveedor(true); }} />
         )}
-        <FlatList
+        <FlatList keyboardShouldPersistTaps="handled"
           data={encontrados as (op.Proveedor | op.ProductoCompra)[]}
           keyExtractor={(x) => String(x.id)}
           scrollEnabled={false}

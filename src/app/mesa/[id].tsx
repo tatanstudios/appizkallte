@@ -604,7 +604,7 @@ export default function TerminalMesa() {
   const panelCuenta = (
     <View style={e.panelCuenta}>
       {/* Las cuentas una debajo de otra: la elegida se abre con sus productos (azul abierta, verde pagada) */}
-      <ScrollView style={{ flex: 1 }} contentContainerStyle={e.cuentas}>
+      <ScrollView keyboardShouldPersistTaps="handled" style={{ flex: 1 }} contentContainerStyle={e.cuentas}>
         {[...abiertas, ...pagadas].map((t) => {
           const pagada = t.estado === 'pagado';
           const activa = pagada ? verPagada === t.id : !pagadaVista && ticketId === t.id;

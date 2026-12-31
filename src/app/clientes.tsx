@@ -1,6 +1,6 @@
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { FlatList, Keyboard, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AyudaClientes } from '@/components/ayudaClientes';
@@ -65,13 +65,13 @@ export default function Clientes() {
       </View>
       {verAyuda && <AyudaClientes />}
       {error ? <Text style={e.error}>{error}</Text> : null}
-      <FlatList
+      <FlatList keyboardShouldPersistTaps="handled"
         data={lista ?? []}
         keyExtractor={(c) => String(c.id)}
         contentContainerStyle={e.lista}
         ListEmptyComponent={<Text style={e.vacio}>{lista ? 'No hay clientes con ese filtro.' : 'Cargando...'}</Text>}
         renderItem={({ item: c }) => (
-          <Pressable onPress={() => abrirFicha(c.id)} style={({ pressed }) => [e.tarjeta, !c.activo && { opacity: 0.55 }, pressed && { opacity: 0.8 }]}>
+          <Pressable onPress={() => { Keyboard.dismiss(); abrirFicha(c.id); }} style={({ pressed }) => [e.tarjeta, !c.activo && { opacity: 0.55 }, pressed && { opacity: 0.8 }]}>
             <View style={{ flex: 1, gap: 4 }}>
               <Text style={e.titulo}>{c.nombre}</Text>
               <Text style={e.suave}>

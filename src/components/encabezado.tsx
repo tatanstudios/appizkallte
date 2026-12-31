@@ -29,7 +29,7 @@ export function Encabezado({ titulo, subtitulo, derecha, volverA = '/inicio' }: 
         <BotonBloquear />
       </View>
       {angosto && derecha ? (
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={e.acciones}>
+        <ScrollView keyboardShouldPersistTaps="handled" horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={e.acciones}>
           {derecha}
         </ScrollView>
       ) : null}

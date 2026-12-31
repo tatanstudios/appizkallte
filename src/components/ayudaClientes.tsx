@@ -28,7 +28,7 @@ const USOS: { titulo: string; texto: string; ejemplos: string[] }[] = [
 
 export function AyudaClientes() {
   return (
-    <ScrollView style={e.contenedor} contentContainerStyle={e.caja}>
+    <ScrollView keyboardShouldPersistTaps="handled" style={e.contenedor} contentContainerStyle={e.caja}>
       <Text style={e.texto}>
         Los clientes son <Text style={{ fontWeight: '700' }}>opcionales</Text>. Al que entra, compra 5 panes y se va, se le vende normal en Venta rápida sin elegir a nadie (el ticket sale como «Consumidor Final»). Registra solo a quien te sirve tenerlo guardado:
       </Text>

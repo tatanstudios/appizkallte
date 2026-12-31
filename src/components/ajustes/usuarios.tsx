@@ -24,7 +24,7 @@ export function Usuarios() {
   useEffect(cargar, [cargar]);
 
   return (
-    <ScrollView contentContainerStyle={e.contenido}>
+    <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={e.contenido}>
       <View style={e.cabecera}>
         <Text style={[e.suave, { flex: 1 }]}>Cada persona entra con su correo y contraseña. El PIN lo crea cada quien en «Mi PIN» (Inicio).</Text>
         <Boton titulo="+ Usuario" onPress={() => setEditando({ item: null })} />
@@ -323,7 +323,7 @@ export function ManualesPorRol() {
   };
 
   return (
-    <ScrollView contentContainerStyle={e.contenido}>
+    <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={e.contenido}>
       <Text style={e.suave}>Qué manuales ve cada rol en Manuales (web y tablet). El administrador los ve todos.</Text>
       <Opciones opciones={(datos?.roles ?? []).map((r) => ({ valor: r.id, texto: r.nombre }))} valor={rolId}
         onCambiar={(id) => { const r = datos?.roles.find((x) => x.id === id); setRolId(id); setMarcados(new Set(r?.manuales ?? [])); }} />

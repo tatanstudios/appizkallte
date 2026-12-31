@@ -54,7 +54,7 @@ export function OrdenMenu() {
   };
 
   return (
-    <ScrollView contentContainerStyle={e.contenido}>
+    <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={e.contenido}>
       <Text style={e.suave}>
         En qué orden salen los botones de la pantalla de inicio, en todas las tablets. Cada usuario sigue viendo
         solo los botones que su rol tiene permitidos, en este orden.

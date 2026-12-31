@@ -39,7 +39,7 @@ export default function Ajustes() {
     <SafeAreaView style={e.pantalla} edges={['top', 'left', 'right', 'bottom']}>
       <Encabezado titulo="Ajustes" subtitulo="Configuración del sistema" />
       <View style={e.barra}>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={e.pestanas}>
+        <ScrollView keyboardShouldPersistTaps="handled" horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={e.pestanas}>
           {visibles.map((s) => (
             <Pressable key={s.id} onPress={() => setSeccion(s.id)} style={[e.pestana, seccion === s.id && e.pestanaActiva]}>
               <Text style={[e.pestanaTexto, seccion === s.id && { color: C.primario }]}>{s.texto}</Text>

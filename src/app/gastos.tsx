@@ -148,7 +148,7 @@ export default function Gastos() {
         } />
       {puedeGastos && <FiltroFechas valor={rango} onCambio={setRango} />}
       {error ? <Text style={{ color: C.peligro, paddingHorizontal: 16 }}>{error}</Text> : null}
-      <FlatList
+      <FlatList keyboardShouldPersistTaps="handled"
         data={items}
         ListFooterComponent={<VerMas hayMas={hayMas} cargando={cargandoMas} onPress={verMas} />}
         keyExtractor={(g) => String(g.id)}
@@ -275,7 +275,7 @@ export default function Gastos() {
             </View>
           </>
         ) : (
-          <ScrollView style={{ maxHeight: 420 }} contentContainerStyle={{ gap: 8 }}>
+          <ScrollView keyboardShouldPersistTaps="handled" style={{ maxHeight: 420 }} contentContainerStyle={{ gap: 8 }}>
             {admin?.lista.map((c) => (
               <Pressable key={c.id} style={e.gasto}
                 onPress={() => setAdmin({ ...admin, form: { id: c.id, nombre: c.nombre, descripcion: c.descripcion ?? '', activo: c.activo } })}>

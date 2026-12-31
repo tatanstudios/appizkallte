@@ -69,7 +69,7 @@ export default function Cierres() {
       <FiltroFechas valor={rango} onCambio={setRango} />
 
       <View style={e.filtros}>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={e.chips}>
+        <ScrollView keyboardShouldPersistTaps="handled" horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={e.chips}>
           {ESTADOS.map((x) => <Chip key={x.texto} texto={x.texto} activo={estado === x.valor} onPress={() => setEstado(x.valor)} />)}
           {cajas.length > 1 && (
             <>
@@ -80,7 +80,7 @@ export default function Cierres() {
           )}
         </ScrollView>
         {usuarios.length > 1 && (
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={e.chips}>
+          <ScrollView keyboardShouldPersistTaps="handled" horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={e.chips}>
             <Chip texto="Todos los empleados" activo={usuarioFiltro === undefined} onPress={() => setUsuarioFiltro(undefined)} />
             {usuarios.map((u) => <Chip key={u.id} texto={u.nombre} activo={usuarioFiltro === u.id} onPress={() => setUsuarioFiltro(u.id)} />)}
           </ScrollView>
@@ -93,7 +93,7 @@ export default function Cierres() {
       </View>
 
       {error ? <Text style={e.error}>{error}</Text> : null}
-      <FlatList
+      <FlatList keyboardShouldPersistTaps="handled"
         data={items}
         ListFooterComponent={<VerMas hayMas={hayMas} cargando={cargandoMas} onPress={verMas} />}
         keyExtractor={(t) => String(t.id)}

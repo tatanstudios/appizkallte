@@ -65,7 +65,7 @@ export default function Mesas() {
       </View>
 
       {zonas.length > 0 && (
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0 }} contentContainerStyle={e.zonas}>
+        <ScrollView keyboardShouldPersistTaps="handled" horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0 }} contentContainerStyle={e.zonas}>
           {[null, ...zonas].map((z) => (
             <Pressable key={z ?? 'todas'} onPress={() => setZona(z)} style={[e.chip, zona === z && e.chipActivo]}>
               <Text style={[e.chipTexto, zona === z && { color: '#fff' }]}>{z ?? 'Todas'}</Text>
@@ -76,7 +76,7 @@ export default function Mesas() {
 
       {error ? <Text style={e.error}>{error}</Text> : null}
 
-      <FlatList
+      <FlatList keyboardShouldPersistTaps="handled"
         key={columnas}
         data={visibles}
         numColumns={columnas}

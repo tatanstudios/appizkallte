@@ -75,7 +75,7 @@ export default function Inicio() {
 
   return (
     <SafeAreaView style={e.pantalla}>
-      <ScrollView contentContainerStyle={e.contenido}>
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={e.contenido}>
         <View style={e.cabecera}>
           <View style={{ flex: 1, minWidth: 220 }}>
             <Text style={e.marca}>Izkal</Text>

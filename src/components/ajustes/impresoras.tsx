@@ -152,7 +152,7 @@ export function ErroresImpresion() {
   useEffect(contar, [contar]);
 
   return (
-    <ScrollView contentContainerStyle={{ padding: 16, gap: 12, maxWidth: 760, width: '100%', alignSelf: 'center' }}>
+    <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 16, gap: 12, maxWidth: 760, width: '100%', alignSelf: 'center' }}>
       <View style={e.tarjeta}>
         <View style={{ flex: 1, gap: 6 }}>
           <Text style={e.titulo}>Impresiones con error</Text>
@@ -252,7 +252,7 @@ export function Impresoras() {
   };
 
   return (
-    <ScrollView contentContainerStyle={e.contenido}>
+    <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={e.contenido}>
       <View style={e.cabecera}>
         <Text style={[e.suave, { flex: 1 }]}>Con el servidor en la nube usa «Desde la tablet»: la tablet del local manda el ticket a la IP de la impresora (puerto 9100). «Desde el servidor» y «USB» solo sirven si el servidor está en el local.</Text>
         <Boton titulo="+ Impresora" onPress={() => setEditando({ item: null })} />

@@ -108,7 +108,7 @@ export default function TurnoDetallePantalla() {
         ))}
       </View>
 
-      <ScrollView contentContainerStyle={e.contenido} refreshControl={<RefreshControl refreshing={refrescando} onRefresh={refrescar} />}>
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={e.contenido} refreshControl={<RefreshControl refreshing={refrescando} onRefresh={refrescar} />}>
         {pideMovimientos && (
           <View style={e.acciones}>
             <Boton estilo={e.accion} titulo="+ Ingreso" variante="exito" onPress={() => setMovimiento('ingreso')} />

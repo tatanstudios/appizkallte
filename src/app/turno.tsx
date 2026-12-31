@@ -181,7 +181,7 @@ export default function Turno() {
           </>
         } />
 
-      <ScrollView contentContainerStyle={e.contenido}>
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={e.contenido}>
         {!turno ? (
           <View style={e.bloque}>
             <Text style={e.subtitulo}>No hay turno abierto en esta caja</Text>

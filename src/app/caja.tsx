@@ -75,7 +75,7 @@ export default function CajaPantalla() {
 
   return (
     <SafeAreaView style={e.pantalla}>
-      <ScrollView contentContainerStyle={e.contenido}>
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={e.contenido}>
         <Text style={e.titulo}>{cajaFija ? `Caja de ${usuario?.nombre ?? ''}` : 'Caja de esta tablet'}</Text>
         <Text style={e.suave}>
           {cajaFija ? 'Trabajas siempre en la caja que te asignó el administrador.' : 'Las ventas que se cobren aquí entran al turno de esta caja.'}

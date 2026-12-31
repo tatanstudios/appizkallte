@@ -25,7 +25,7 @@ export function CategoriasUnidades() {
   useEffect(cargar, [cargar]);
 
   return (
-    <ScrollView contentContainerStyle={e.contenido}>
+    <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={e.contenido}>
       <View style={e.bloque}>
         <View style={e.cabecera}>
           <View style={{ flex: 1 }}>

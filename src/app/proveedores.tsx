@@ -1,6 +1,6 @@
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { FlatList, Keyboard, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Encabezado } from '@/components/encabezado';
@@ -52,13 +52,13 @@ export default function Proveedores() {
           placeholderTextColor={C.tenue} returnKeyType="search" onSubmitEditing={cargar} />
       </View>
       {error ? <Text style={e.error}>{error}</Text> : null}
-      <FlatList
+      <FlatList keyboardShouldPersistTaps="handled"
         data={lista ?? []}
         keyExtractor={(p) => String(p.id)}
         contentContainerStyle={e.lista}
         ListEmptyComponent={<Text style={e.vacio}>{lista ? 'No hay proveedores. Toca «+ Proveedor» para registrar el primero.' : 'Cargando...'}</Text>}
         renderItem={({ item: p }) => (
-          <Pressable onPress={() => abrirFicha(p.id)} style={({ pressed }) => [e.tarjeta, !p.activo && { opacity: 0.55 }, pressed && { opacity: 0.8 }]}>
+          <Pressable onPress={() => { Keyboard.dismiss(); abrirFicha(p.id); }} style={({ pressed }) => [e.tarjeta, !p.activo && { opacity: 0.55 }, pressed && { opacity: 0.8 }]}>
             <View style={{ flex: 1, gap: 4 }}>
               <Text style={e.titulo}>{p.nombre}</Text>
               <Text style={e.suave}>{[p.contacto, p.telefono, p.dias_credito ? `${p.dias_credito} días de crédito` : 'Contado'].filter(Boolean).join(' · ')}</Text>

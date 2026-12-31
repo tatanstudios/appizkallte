@@ -110,7 +110,7 @@ function Buscador({ titulo = 'Asignar cliente', onCerrar, onElegir }: PropsBusca
     <Ventana visible titulo={titulo} subtitulo="Para venderle al crédito o guardar la venta en su historial" onCerrar={onCerrar} ancho={560}>
       <TextInput style={e.buscar} value={buscar} onChangeText={setBuscar} placeholder="Nombre, DUI/NIT o teléfono" placeholderTextColor={C.tenue} autoFocus />
       {puede('clientes.gestionar') && <Boton titulo="+ Nuevo cliente" variante="contorno" onPress={() => setNuevo(true)} />}
-      <FlatList
+      <FlatList keyboardShouldPersistTaps="handled"
         data={lista ?? []}
         keyExtractor={(c) => String(c.id)}
         scrollEnabled={false}

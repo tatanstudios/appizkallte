@@ -26,7 +26,7 @@ export default function Ventas() {
       <Encabezado titulo="Ventas" subtitulo={datos ? `${datos.totales.cantidad} venta(s) · ${dinero(datos.totales.total)}` : undefined} />
       <FiltroFechas valor={rango} onCambio={setRango} />
       {error ? <Text style={e.error}>{error}</Text> : null}
-      <FlatList
+      <FlatList keyboardShouldPersistTaps="handled"
         data={items}
         ListFooterComponent={<VerMas hayMas={hayMas} cargando={cargandoMas} onPress={verMas} />}
         keyExtractor={(v) => String(v.id)}

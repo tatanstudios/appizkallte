@@ -146,7 +146,7 @@ export default function Monitor() {
             <Boton titulo="Actualizar" variante="contorno" chico onPress={cargar} />
           </>
         } />
-      <ScrollView contentContainerStyle={e.contenido}
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={e.contenido}
         refreshControl={<RefreshControl refreshing={refrescando} onRefresh={async () => { setRefrescando(true); await cargar(); setRefrescando(false); }} />}>
         <View style={e.tarjetas}>
           <View style={[e.tarjeta, { width: ancho }]}>
